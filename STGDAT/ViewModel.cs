@@ -34,7 +34,7 @@ namespace STGDAT
 
 		public string FilterEntityID
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;

@@ -5,8 +5,8 @@ namespace G1L
 {
 	internal class ViewModel
 	{
-		public String WorkPath { get; set; } = "";
-		public String OutputPath { get; set; } = "";
+		public String WorkPath { get; set; } = String.Empty;
+		public String OutputPath { get; set; } = String.Empty;
 		public ICommand ExecuteCommand { get; init; }
 
 		public ViewModel()

@@ -25,17 +25,17 @@ namespace LINKDATA
 
 		public uint IDXSizeFilter
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
 				FilterIdxList();
 			}
-		} = 0;
+		}
 
 		public String IDXIndexFilter
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
@@ -45,18 +45,18 @@ namespace LINKDATA
 
 		public uint IDXFilterType
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
 				FilterIdxList();
 			}
-		} = 0;
+		}
 
 		private List<IDX> mIDXs = new();
 		public String WorkPath
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
@@ -66,7 +66,7 @@ namespace LINKDATA
 
 		public String LinkDataPath
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
@@ -76,7 +76,7 @@ namespace LINKDATA
 
 		public String IDXzrcPath
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
@@ -86,7 +86,7 @@ namespace LINKDATA
 
 		public String UnPackIDXzrcPath
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;
@@ -96,7 +96,7 @@ namespace LINKDATA
 
 		public String ItemResoucePath
 		{
-			get => field;
+			get;
 			set
 			{
 				field = value;

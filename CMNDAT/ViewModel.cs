@@ -195,47 +195,43 @@ namespace CMNDAT
 
 		public int StoryPeopleFilter
 		{
-			get => mStoryPeopleFilter;
+			get;
 			set
 			{
-				mStoryPeopleFilter = value;
+				field = value;
 				CreateStoryPeople();
 			}
 		}
-		private int mStoryPeopleFilter;
 
 		public int ResidentFilter
 		{
-			get => mResidentFilter;
+			get;
 			set
 			{
-				mResidentFilter = value;
+				field = value;
 				CreateResident();
 			}
 		}
-		private int mResidentFilter;
 
 		public int ResidentExist
 		{
-			get => mResidentExist;
+			get;
 			set
 			{
-				mResidentExist = value;
+				field = value;
 				CreateResident();
 			}
 		}
-		private int mResidentExist;
 
 		public String CraftNameFilter
 		{
-			get => mCraftNameFilter;
+			get;
 			set
 			{
-				mCraftNameFilter = value;
+				field = value;
 				CreateCraft();
 			}
-		}
-		private String mCraftNameFilter = "";
+		} = String.Empty;
 
 		public uint From
 		{

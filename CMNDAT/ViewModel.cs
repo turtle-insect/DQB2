@@ -11,8 +11,8 @@ namespace CMNDAT
 	internal class ViewModel
 	{
 		public Info Info { get; init; } = Info.Instance();
-		public Player Player { get; init; } = new Player();
-		public Skill Skill { get; init; } = new Skill();
+		public Player Player { get; init; } = new();
+		public Skill Skill { get; init; } = new();
 
 		public ICommand CommandImportFile { get; init; }
 		public ICommand CommandExportFile { get; init; }
@@ -28,7 +28,7 @@ namespace CMNDAT
 		public ICommand CommandAllUnCheckMaterials { get; init; }
 		public ICommand CommandDLCItems { get; init; }
 
-		public Appearance Appearance { get; init; } = new Appearance();
+		public Appearance Appearance { get; init; } = new();
 		public ObservableCollection<Item> Inventory { get; init; } = new();
 		public ObservableCollection<Item> Bag { get; init; } = new();
 		public ObservableCollection<StoryIsland> StoryIslands { get; init; } = new();

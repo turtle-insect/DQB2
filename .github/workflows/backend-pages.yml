@@ -1,0 +1,63 @@
+name: Publish backend API docs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'analysis/backend/**'
+  # 初回の公開や、手動で再公開したいときに使う
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # 公開するのは analysis/backend の中身と、ここで生成する閲覧ページだけ
+      - name: Build site
+        run: |
+          mkdir _site
+          cp -R analysis/backend/. _site/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="ja">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>DQB2 backend API</title>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui.css">
+          </head>
+          <body>
+            <div id="swagger-ui"></div>
+            <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui-bundle.js"></script>
+            <script>
+              SwaggerUIBundle({
+                url: './index.yaml',
+                dom_id: '#swagger-ui',
+                // 閲覧専用。ページから実際のサーバーへ送信させない
+                supportedSubmitMethods: [],
+              });
+            </script>
+          </body>
+          </html>
+          HTML
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

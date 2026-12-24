@@ -1,0 +1,42 @@
+SilVersion:
+  name: X-Sil-Version
+  in: header
+  required: true
+  description: 通信仕様のバージョン(推定)
+  schema: { type: string, examples: ['4'] }
+SilClient:
+  name: X-Sil-Client
+  in: header
+  required: true
+  description: クライアントの種類
+  schema: { type: string, examples: [STEAM] }
+SilTitleCode:
+  name: X-Sil-Title-Code
+  in: header
+  required: true
+  description: タイトルコード。URLにも同じ値が入る
+  schema: { type: string, examples: ['00400002'] }
+FriendCode:
+  name: X-Sil-Friend-Code
+  in: header
+  required: true
+  description: registerで受け取った `Friend-Code`。個人に紐づくため、例は架空の値
+  schema: { type: string, examples: ['0000000000000000000'] }
+Digest:
+  name: X-Sil-Digest
+  in: header
+  required: true
+  description: リクエストごとに変わる32桁の16進数。計算方法は未確認
+  schema: { type: string, examples: ['00000000000000000000000000000000'] }
+UserAgent:
+  name: User-Agent
+  in: header
+  required: false
+  description: クライアントの識別名。記録したリクエストではすべてこの値(`STAEM` は記録どおりのつづり)。必須かどうかは未確認
+  schema: { type: string, examples: [DQB2STAEM] }
+CacheControl:
+  name: Cache-Control
+  in: header
+  required: false
+  description: キャッシュの制御。記録したリクエストではすべてこの値。必須かどうかは未確認
+  schema: { type: string, examples: [no-cache] }

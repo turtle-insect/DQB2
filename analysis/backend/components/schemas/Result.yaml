@@ -1,0 +1,7 @@
+type: string
+description: |
+  処理結果。通信記録で確認した値は次の3つ。ほかの値は未確認。
+  - `OK`: 成功
+  - `USER_EXISTS`: 登録済み (register)
+  - `REWARD_NOT_EXIST`: 受け取れる報酬なし (reward)
+examples: [OK]

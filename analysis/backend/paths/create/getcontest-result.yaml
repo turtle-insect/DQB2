@@ -1,0 +1,49 @@
+post:
+  tags: [create]
+  operationId: getContestResult
+  summary: コンテストの結果を取得
+  description: |
+    指定したコンテストの投稿一覧を返す。一覧の項目は通信上はCSV。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Contest-Id: { type: string, description: getcontestで得たコンテストID, examples: ['1000000000000000001'] }
+            Page: { type: string, description: ページ番号, examples: ['1'] }
+            Size: { type: string, description: 1ページの件数, examples: ['10'] }
+            Order-By: { type: string, description: 並び順(推定)。確認した値は1のみ, examples: ['1'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Contest-User:
+                type: string
+                description: 自分の投稿(推定)。サンプルは改行のみのため、形式は未確認
+              Contest-Result-Special:
+                type: string
+                description: 特別枠の結果(推定)。サンプルは空のため、形式は未確認
+              Contest-Result:
+                type: array
+                items:
+                  $ref: '../../components/schemas/EntryRow.yaml'
+              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

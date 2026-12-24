@@ -1,0 +1,45 @@
+post:
+  tags: [create]
+  operationId: getRankingResult
+  summary: ランキングを取得
+  description: |
+    投稿のランキングを返す。一覧の項目は通信上はCSV。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Type: { type: string, description: ランキングの種類。確認した値は11のみ, examples: ['11'] }
+            Page: { type: string, description: ページ番号, examples: ['1'] }
+            Size: { type: string, description: 1ページの件数, examples: ['3'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Ranking-Result:
+                type: array
+                items:
+                  $ref: '../../components/schemas/EntryRow.yaml'
+              Ranking-User:
+                type: string
+                description: 自分の順位(推定)。サンプルは改行のみのため、形式は未確認
+              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

@@ -1,0 +1,24 @@
+post:
+  tags: [admin]
+  operationId: getEnv
+  summary: 接続環境を取得
+  description: |
+    接続先の環境名を返す。リクエスト本文は空。
+  security: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Env: { type: string, description: 環境名, examples: [pro] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

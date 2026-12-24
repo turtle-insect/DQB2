@@ -1,0 +1,41 @@
+post:
+  tags: [create]
+  operationId: getTags
+  summary: タグ一覧を取得
+  description: |
+    指定した種類と言語のタグ一覧を返す。`Tag` は通信上はCSV。
+    起動時に2回呼ばれるが、本文のサンプルは `Type` が2の1回分のみ。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Type: { type: string, description: タグの種類。確認した値は2のみ, examples: ['2'] }
+            Lang: { type: string, description: 言語, examples: [JPN] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Tag:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TagRow.yaml'
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

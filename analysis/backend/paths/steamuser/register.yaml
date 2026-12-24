@@ -1,0 +1,38 @@
+post:
+  tags: [steamuser]
+  operationId: registerSteamUser
+  summary: ユーザーを登録
+  description: |
+    Steamのチケットを送り、Friend-Codeを受け取る。
+    登録済みの場合は、`Result` が `USER_EXISTS` になり、既存のFriend-Codeが返る。
+  security:
+    - BasicAuth: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Steam-Ticket: { contentMediaType: application/octet-stream, description: Steamの認証チケット(240 byteのバイナリ)。値は非公開 }
+            Product-Type: { type: string, description: 製品の種類(推定), examples: ['0'] }
+            Region: { type: string, description: 地域, examples: [JP] }
+            Name: { type: string, description: ゲーム内の名前(推定)。個人情報, examples: [サンプル] }
+            OnlineName: { type: string, description: オンライン名。個人情報, examples: [sample-user] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Friend-Code: { type: string, description: ユーザーを識別する番号。個人情報, examples: ['0000000000000000000'] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

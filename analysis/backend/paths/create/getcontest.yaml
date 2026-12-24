@@ -1,0 +1,40 @@
+post:
+  tags: [create]
+  operationId: getContest
+  summary: コンテスト一覧を取得
+  description: |
+    コンテストの一覧を返す。`Contest` は通信上はCSV。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Page: { type: string, description: ページ番号, examples: ['1'] }
+            Size: { type: string, description: 1ページの件数, examples: ['100'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Contest:
+                type: array
+                items:
+                  $ref: '../../components/schemas/ContestRow.yaml'
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

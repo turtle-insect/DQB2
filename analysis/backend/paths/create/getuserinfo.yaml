@@ -1,0 +1,43 @@
+post:
+  tags: [create]
+  operationId: getUserInfo
+  summary: ユーザー情報を取得
+  description: |
+    指定したFriend-Codeのユーザー情報を返す。
+    **一部未確認**: リクエスト本文の記録が途中で切れているため、`Friend-Code` 以外の項目があるかは不明。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Friend-Code: { type: string, description: 対象ユーザーのFriend-Code。個人情報, examples: ['0000000000000000000'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              User-File-Info: { type: string, description: 意味は未確認。サンプルでは空, examples: [''] }
+              OnlineName: { type: string, description: オンライン名。個人情報, examples: [sample-user] }
+              Region: { type: string, description: 地域, examples: [JP] }
+              Display-Friend-Code: { type: string, description: 表示用フレンドコード。個人情報, examples: [XXXXXXXXXXX] }
+              OnlineID: { type: string, description: オンラインID。サンプルでは空, examples: [''] }
+              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Name: { type: string, description: ゲーム内の名前(推定)。個人情報, examples: [サンプル] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

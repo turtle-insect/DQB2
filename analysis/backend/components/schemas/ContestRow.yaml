@@ -1,0 +1,8 @@
+type: object
+description: コンテスト一覧の1行(5列)
+properties:
+  c01_contestId: { type: string, description: コンテストID。getcontest-resultの `Contest-Id` に使う, examples: ['1000000000000000001'] }
+  c02_entryCount: { type: string, description: 応募数(推定), examples: ['100'] }
+  c03_isActive: { type: string, description: '開催中なら1、終了なら0(推定)', examples: ['1'] }
+  c04_startDate: { type: string, description: 開始日(推定), examples: ['2000-01-01'] }
+  c05_endDate: { type: string, description: 終了日(推定), examples: ['2000-01-21'] }

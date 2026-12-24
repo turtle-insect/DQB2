@@ -1,0 +1,27 @@
+post:
+  tags: [steamuser]
+  operationId: reRegisterSteamUser
+  summary: ユーザーを再登録(未確認)
+  description: |
+    **未確認**: 通信一覧で、registerの直後にPOSTされ200が返ることだけを確認した。
+    ヘッダー、リクエスト本文、レスポンス本文のサンプルはない。
+    下記の共通ヘッダーと認証は、ほかのAPIからの推定。
+  security:
+    - BasicAuth: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+  requestBody:
+    description: 未確認
+    content:
+      application/octet-stream:
+        schema: { contentMediaType: application/octet-stream }
+  responses:
+    '200':
+      description: 本文は未確認
+      content:
+        application/octet-stream:
+          schema: { contentMediaType: application/octet-stream }

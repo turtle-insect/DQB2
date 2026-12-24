@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: DQB2 (Steam版) 通信API 調査メモ
+  version: 0.1.0
+  description: |
+    Steam版DQB2の通信記録をもとに整理した、非公式の資料です。公式の仕様書ではありません。
+    掲載している値はすべて架空の例です。
+
+    ## 確度の表記
+    - **推定**: 値の形や並びから意味を推測した項目
+    - **未確認**: サンプルがなく、内容を確認できていない項目
+    - 表記なし: 通信記録で存在を確認した項目
+
+    ## 本文のバイナリ形式
+    リクエストとレスポンスの本文はJSONではありません。次の並びを項目の数だけ繰り返します。
+
+    | 順番 | 内容 | サイズ |
+    |---|---|---|
+    | 1 | キーの長さ | 1 byte |
+    | 2 | キー (ASCII) | 可変 |
+    | 3 | 値の長さ (リトルエンディアン) | 4 byte |
+    | 4 | 値 (多くはUTF-8文字列) | 可変 |
+
+    例: `Lang` = `JPN`
+
+    ```text
+    04 4C 61 6E 67 03 00 00 00 4A 50 4E
+    |  L  a  n  g  |           J  P  N
+    キー長 4        値の長さ 3
+    ```
+
+    この資料のスキーマは、上の形式を解読した後の項目を表します。数値も通信上は文字列です。
+
+    ## 一覧データ
+    配列として定義した項目は、通信上は1つの値に入ったCSVです。
+    各セルは `"` で囲まれ、行は改行 (LF) で区切られます。見出し行はありません。
+    行のプロパティ名は `c01_rank` のように「列番号_仮の名前」としています。実際の通信に列名は含まれません。
+
+    ## 認証の流れ
+    1. `steamuser/register` に `Steam-Ticket` を送り、`Friend-Code` を受け取る
+    2. `steamuser/login` に `Steam-Ticket` を送り、`Token` を受け取る
+    3. `create/*` では、`Token` を `X-Sil-Token` ヘッダーで送る
+
+    ## 成否の判定
+    通信記録ではHTTPステータスがすべて200でした。処理の成否は本文の `Result` で判定します。
+servers:
+  - url: https://dqbuild2.sil2.square-enix.com/00400002
+    description: 通信記録で確認した接続先。`00400002` はタイトルコード
+tags:
+  - name: admin
+    description: 接続環境
+  - name: steamuser
+    description: ユーザー登録とログイン
+  - name: create
+    description: ユーザー情報、コンテスト、ランキング、タグ、報酬
+paths:
+  /admin/getenv:
+    $ref: './paths/admin/getenv.yaml'
+  /steamuser/register:
+    $ref: './paths/steamuser/register.yaml'
+  /steamuser/re-register:
+    $ref: './paths/steamuser/re-register.yaml'
+  /steamuser/login:
+    $ref: './paths/steamuser/login.yaml'
+  /create/getuserinfo:
+    $ref: './paths/create/getuserinfo.yaml'
+  /create/getcontest-notice:
+    $ref: './paths/create/getcontest-notice.yaml'
+  /create/getcontest:
+    $ref: './paths/create/getcontest.yaml'
+  /create/getcontest-result:
+    $ref: './paths/create/getcontest-result.yaml'
+  /create/getranking-result:
+    $ref: './paths/create/getranking-result.yaml'
+  /create/gettags:
+    $ref: './paths/create/gettags.yaml'
+  /create/reward:
+    $ref: './paths/create/reward.yaml'
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+      description: getenv以外で送信される。値は非公開
+    SilToken:
+      type: apiKey
+      in: header
+      name: X-Sil-Token
+      description: loginで受け取った `Token`。値は非公開

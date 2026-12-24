@@ -1,0 +1,37 @@
+type: object
+description: |
+  投稿1件(32列)。コンテスト結果とランキングで共用する。
+  他プレイヤーの情報を含むため、例はすべて架空の値。
+properties:
+  c01_rank: { type: string, description: 順位(推定), examples: ['1'] }
+  c02_entryId: { type: string, description: 投稿ID(推定), examples: ['1000000000000000002'] }
+  c03_friendCode: { type: string, description: 投稿者のFriend-Code(推定)。個人情報, examples: ['0000000000000000000'] }
+  c04_name: { type: string, description: 投稿者のゲーム内の名前(推定)。個人情報, examples: [サンプル] }
+  c05_onlineName: { type: string, description: 投稿者のオンライン名(推定)。個人情報, examples: [sample-user] }
+  c06_onlineId: { type: string, description: 投稿者のオンラインID(推定)。サンプルではすべて空, examples: [''] }
+  c07_displayFriendCode: { type: string, description: 投稿者の表示用フレンドコード(推定)。個人情報, examples: [XXXXXXXXXXX] }
+  c08_region: { type: string, description: 地域, examples: [JP] }
+  c09_storage: { type: string, description: 画像の保存先の名前(推定), examples: [storage.example] }
+  c10_imagePath1: { type: string, description: 画像パス1(推定), examples: ['/000/1000000000000000003?time=0000000000000'] }
+  column11: { type: string, description: 意味は未確認。サンプルではすべて空, examples: [''] }
+  c12_imagePath2: { type: string, description: 画像パス2(推定), examples: ['/000/1000000000000000004?time=0000000000000'] }
+  c13_tagIds: { type: string, description: タグIDのカンマ区切り(推定), examples: ['1,2,3'] }
+  c14_comment: { type: string, description: タイトルまたはコメント(推定), examples: [サンプルコメント] }
+  column15: { type: string, description: 意味は未確認。サンプルではすべて空, examples: [''] }
+  column16: { type: string, description: 意味は未確認。サンプルではすべて空, examples: [''] }
+  column17: { type: string, description: 評価に関する件数A(推定)。c21_scoreを参照, examples: ['10'] }
+  column18: { type: string, description: 意味は未確認。サンプルではすべて0, examples: ['0'] }
+  column19: { type: string, description: 評価に関する件数B(推定)。c21_scoreを参照, examples: ['5'] }
+  column20: { type: string, description: 評価に関する件数C(推定)。c21_scoreを参照, examples: ['20'] }
+  c21_score: { type: string, description: 'スコア(推定)。column17×5 + column19×10 + column20 に一致するか近い値になる', examples: ['120'] }
+  c22_postedDate: { type: string, description: 投稿日(推定), examples: ['2000/01/01'] }
+  column23: { type: string, description: 意味は未確認。column25が1のときだけ値が入る, examples: ['10000000'] }
+  column24: { type: string, description: 意味は未確認。column25が1のときだけ値が入る, examples: ['20000000'] }
+  column25: { type: string, description: '関連データがあれば1、なければ0(推定)。0のとき26〜32列目は空', examples: ['1'] }
+  c26_relatedId: { type: string, description: 関連データのID(推定), examples: ['1000000000000000005'] }
+  c27_relatedStorage: { type: string, description: 関連データの保存先の名前(推定), examples: [storage.example] }
+  c28_relatedPath1: { type: string, description: 関連データのパス1(推定), examples: ['/000/1000000000000000006?time=0000000000000'] }
+  c29_relatedPath2: { type: string, description: 関連データのパス2(推定), examples: ['/000/1000000000000000007?time=0000000000000'] }
+  c30_relatedTagIds: { type: string, description: 関連データのタグID(推定), examples: ['1,2'] }
+  c31_relatedComment: { type: string, description: 関連データのタイトルまたはコメント(推定), examples: [サンプルコメント] }
+  c32_relatedCount: { type: string, description: 関連データの利用数(推定), examples: ['100'] }

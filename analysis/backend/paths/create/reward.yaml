@@ -1,0 +1,36 @@
+post:
+  tags: [create]
+  operationId: getReward
+  summary: 報酬を確認
+  description: |
+    報酬の有無を確認する(推定)。
+    サンプルは報酬がない場合の `REWARD_NOT_EXIST` のみ。報酬がある場合の項目は未確認。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Slot: { type: string, description: セーブデータの枠番号(推定), examples: ['1'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

@@ -1,0 +1,36 @@
+post:
+  tags: [create]
+  operationId: getContestNotice
+  summary: コンテストのお知らせを取得
+  description: |
+    指定した言語のお知らせ文を返す。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Lang: { type: string, description: 言語, examples: [JPN] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Notice: { type: string, description: お知らせの本文, examples: [サンプルのお知らせ] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

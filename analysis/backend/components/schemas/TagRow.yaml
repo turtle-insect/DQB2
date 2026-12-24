@@ -1,0 +1,7 @@
+type: object
+description: タグ一覧の1行(4列)
+properties:
+  c01_tagId: { type: string, description: タグID(推定), examples: ['1'] }
+  c02_name: { type: string, description: タグ名, examples: [サンプルタグ] }
+  c03_count: { type: string, description: 使用数(推定), examples: ['100'] }
+  c04_flag: { type: string, description: 意味は未確認。サンプルではすべて1, examples: ['1'] }

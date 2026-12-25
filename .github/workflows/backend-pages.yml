@@ -38,19 +38,18 @@ jobs:
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>DQB2 backend API</title>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stoplight/elements@latest/styles.min.css">
+            <script src="https://cdn.jsdelivr.net/npm/@stoplight/elements@latest/web-components.min.js"></script>
+            <style>body { background-color: white; }</style>
           </head>
           <body>
-            <div id="swagger-ui"></div>
-            <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui-bundle.js"></script>
-            <script>
-              SwaggerUIBundle({
-                url: './index.yaml',
-                dom_id: '#swagger-ui',
-                // 閲覧専用。ページから実際のサーバーへ送信させない
-                supportedSubmitMethods: [],
-              });
-            </script>
+            <!-- 閲覧専用。hideTryIt で、ページから実際のサーバーへ送信させない -->
+            <elements-api
+              apiDescriptionUrl="index.yaml"
+              router="hash"
+              layout="stacked"
+              hideTryIt="true"
+            ></elements-api>
           </body>
           </html>
           HTML

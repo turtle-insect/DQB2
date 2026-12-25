@@ -1,0 +1,35 @@
+get:
+  tags: [content]
+  operationId: getContent
+  summary: コンテンツを取得
+  description: |
+    他人の島に遊びに行くときに呼ばれる。島のデータを取得すると推定。
+    ほかのAPIとは接続先が異なり、認証と `X-Sil-` で始まるヘッダーは送信されない。
+    URLは、getranking-resultとgetcontest-resultの応答から組み立てられると推定。
+    `Content-Endpoint` に、一覧の `c28_terrainPath` (28列目) をつなげる。
+    **一部未確認**: レスポンスのサンプルはない。
+  servers:
+    - url: https://dqbuild2-cache.sil2.square-enix.com
+      description: コンテンツの配信元。getuserinfoなどが返す `Content-Endpoint` と同じ
+  security: []
+  parameters:
+    - name: prefix
+      in: path
+      required: true
+      description: 3文字の英数字。決まり方は未確認
+      schema: { type: string, examples: [aea] }
+    - name: contentId
+      in: path
+      required: true
+      description: コンテンツID。addpvの `Content-Code` にも使われる
+      schema: { type: string, examples: ['100000000000000001'] }
+    - name: time
+      in: query
+      required: false
+      description: ミリ秒単位の日時(UNIX時間)。アップロード日時と推定。必須かどうかは未確認
+      schema: { type: string, examples: ['0000000000000'] }
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+  responses:
+    '200':
+      description: 応答の内容と形式は未確認

@@ -1,0 +1,37 @@
+post:
+  tags: [create]
+  operationId: addPv
+  summary: 閲覧数を加算
+  description: |
+    他人の島に遊びに行くときに呼ばれる。名前から、島の閲覧数を加算するAPIと推定。
+  security:
+    - BasicAuth: []
+      SilToken: []
+  parameters:
+    - $ref: '../../components/parameters.yaml#/SilVersion'
+    - $ref: '../../components/parameters.yaml#/SilClient'
+    - $ref: '../../components/parameters.yaml#/SilTitleCode'
+    - $ref: '../../components/parameters.yaml#/UserAgent'
+    - $ref: '../../components/parameters.yaml#/CacheControl'
+    - $ref: '../../components/parameters.yaml#/FriendCode'
+    - $ref: '../../components/parameters.yaml#/Digest'
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: object
+          properties:
+            Content-Code: { type: string, description: 対象のコンテンツID。直前に取得したコンテンツのURLに含まれるIDと一致する, examples: ['100000000000000001'] }
+  responses:
+    '200':
+      description: 処理結果。成否は `Result` で判定する
+      content:
+        application/octet-stream:
+          schema:
+            type: object
+            properties:
+              Count: { type: string, description: 累計の閲覧数(推定), examples: ['100'] }
+              Point: { type: string, description: 累計のポイント(推定)。計算方法は未確認, examples: ['500'] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

@@ -44,6 +44,6 @@ post:
                 type: array
                 items:
                   $ref: '../../components/schemas/EntryRow.yaml'
-              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Content-Endpoint: { type: string, description: コンテンツ取得APIの接続先, examples: ['https://dqbuild2-cache.sil2.square-enix.com'] }
               Result:
                 $ref: '../../components/schemas/Result.yaml'

@@ -1,11 +1,10 @@
 post:
   tags: [steamuser]
   operationId: reRegisterSteamUser
-  summary: ユーザーを再登録(未確認)
+  summary: ユーザーを再登録
   description: |
-    **未確認**: 通信一覧で、registerの直後にPOSTされ200が返ることだけを確認した。
-    ヘッダー、リクエスト本文、レスポンス本文のサンプルはない。
-    下記の共通ヘッダーと認証は、ほかのAPIからの推定。
+    registerの直後に呼ばれ、登録済みのFriend-Codeが返る。
+    用途は、登録済みユーザーの情報の更新と推定。registerと違い、`Region` は送信されない。
   security:
     - BasicAuth: []
   parameters:
@@ -15,13 +14,24 @@ post:
     - $ref: '../../components/parameters.yaml#/UserAgent'
     - $ref: '../../components/parameters.yaml#/CacheControl'
   requestBody:
-    description: 未確認
+    required: true
     content:
       application/octet-stream:
-        schema: { contentMediaType: application/octet-stream }
+        schema:
+          type: object
+          properties:
+            Steam-Ticket: { contentMediaType: application/octet-stream, description: Steamの認証チケット(240 byteのバイナリ)。値は非公開 }
+            Product-Type: { type: string, description: 製品の種類(推定), examples: ['0'] }
+            Name: { type: string, description: ゲーム内の名前(推定)。個人情報, examples: [サンプル] }
+            OnlineName: { type: string, description: オンライン名。個人情報, examples: [sample-user] }
   responses:
     '200':
-      description: 本文は未確認
+      description: 処理結果。成否は `Result` で判定する
       content:
         application/octet-stream:
-          schema: { contentMediaType: application/octet-stream }
+          schema:
+            type: object
+            properties:
+              Friend-Code: { type: string, description: ユーザーを識別する番号。個人情報, examples: ['0000000000000000000'] }
+              Result:
+                $ref: '../../components/schemas/Result.yaml'

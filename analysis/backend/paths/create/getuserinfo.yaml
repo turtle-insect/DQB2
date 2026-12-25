@@ -37,7 +37,7 @@ post:
               Region: { type: string, description: 地域, examples: [JP] }
               Display-Friend-Code: { type: string, description: 表示用フレンドコード。個人情報, examples: [XXXXXXXXXXX] }
               OnlineID: { type: string, description: オンラインID。サンプルでは空, examples: [''] }
-              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Content-Endpoint: { type: string, description: コンテンツ取得APIの接続先, examples: ['https://dqbuild2-cache.sil2.square-enix.com'] }
               Name: { type: string, description: ゲーム内の名前(推定)。個人情報, examples: [サンプル] }
               Result:
                 $ref: '../../components/schemas/Result.yaml'

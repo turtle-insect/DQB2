@@ -30,6 +30,7 @@ info:
     ```
 
     この資料のスキーマは、上の形式を解読した後の項目を表します。数値も通信上は文字列です。
+    コンテンツの取得 (`/{prefix}/{contentId}`) は対象外で、応答の形式は未確認です。
 
     ## 一覧データ
     配列として定義した項目は、通信上は1つの値に入ったCSVです。
@@ -40,6 +41,13 @@ info:
     1. `steamuser/register` に `Steam-Ticket` を送り、`Friend-Code` を受け取る
     2. `steamuser/login` に `Steam-Ticket` を送り、`Token` を受け取る
     3. `create/*` では、`Token` を `X-Sil-Token` ヘッダーで送る
+
+    ## 他人の島に遊びに行くときの流れ
+    1. `create/reward` を呼び出す
+    2. 配信元のサーバーからコンテンツを取得する (`/{prefix}/{contentId}`)
+    3. `create/addpv` に、取得したコンテンツのIDを送る
+
+    順番は記録の並びによる。
 
     ## 成否の判定
     通信記録ではHTTPステータスがすべて200でした。処理の成否は本文の `Result` で判定します。
@@ -52,7 +60,9 @@ tags:
   - name: steamuser
     description: ユーザー登録とログイン
   - name: create
-    description: ユーザー情報、コンテスト、ランキング、タグ、報酬
+    description: ユーザー情報、コンテスト、ランキング、タグ、報酬、閲覧数
+  - name: content
+    description: コンテンツの配信(接続先が異なる)
 paths:
   /admin/getenv:
     $ref: './paths/admin/getenv.yaml'
@@ -76,12 +86,16 @@ paths:
     $ref: './paths/create/gettags.yaml'
   /create/reward:
     $ref: './paths/create/reward.yaml'
+  /create/addpv:
+    $ref: './paths/create/addpv.yaml'
+  /{prefix}/{contentId}:
+    $ref: './paths/content/getcontent.yaml'
 components:
   securitySchemes:
     BasicAuth:
       type: http
       scheme: basic
-      description: getenv以外で送信される。値は非公開
+      description: getenvとコンテンツの取得以外で送信される。値は非公開
     SilToken:
       type: apiKey
       in: header

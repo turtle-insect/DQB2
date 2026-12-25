@@ -3,7 +3,7 @@ post:
   operationId: getReward
   summary: 報酬を確認
   description: |
-    報酬の有無を確認する(推定)。
+    報酬の有無を確認する(推定)。起動時と、他人の島に遊びに行くときに呼ばれる。
     サンプルは報酬がない場合の `REWARD_NOT_EXIST` のみ。報酬がある場合の項目は未確認。
   security:
     - BasicAuth: []

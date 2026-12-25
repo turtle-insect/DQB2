@@ -22,7 +22,18 @@ post:
         schema:
           type: object
           properties:
-            Type: { type: string, description: ランキングの種類。確認した値は11のみ, examples: ['11'] }
+            Type:
+              type: string
+              description: |
+                ランキングの種類。確認した値は次の4つ。
+
+                | 値 | 意味 |
+                |---|---|
+                | `1` | 新着 |
+                | `8` | 総合ランキング |
+                | `11` | デイリーランキング |
+                | `12` | 地形デイリーランキング |
+              examples: ['11']
             Page: { type: string, description: ページ番号, examples: ['1'] }
             Size: { type: string, description: 1ページの件数, examples: ['3'] }
   responses:
@@ -40,6 +51,6 @@ post:
               Ranking-User:
                 type: string
                 description: 自分の順位(推定)。サンプルは改行のみのため、形式は未確認
-              Content-Endpoint: { type: string, description: 画像などの取得先のURL(推定), examples: ['https://content.example.com'] }
+              Content-Endpoint: { type: string, description: コンテンツ取得APIの接続先, examples: ['https://dqbuild2-cache.sil2.square-enix.com'] }
               Result:
                 $ref: '../../components/schemas/Result.yaml'
